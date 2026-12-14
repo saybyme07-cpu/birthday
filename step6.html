@@ -1082,31 +1082,50 @@
     font-size: 14px;
     line-height: 1.5;
     color: #634352;
-    margin: 0 auto 20px;
+    margin: 0 auto 14px;
     max-width: 380px;
   }
   .unlock-sub strong {
     color: var(--rose-dark);
   }
+  .offer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff0f6;
+    border: 1px solid #f6b5ce;
+    color: #9b1348;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin: 0 auto 10px;
+  }
+  .pricing-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 16px;
+  }
   .pricing-row {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.9);
     border: 1px dashed #f6b5ce;
     border-radius: 999px;
-    padding: 5px 16px;
-    margin: 0 auto 16px;
+    padding: 6px 18px;
     box-shadow: 0 2px 8px rgba(122, 22, 70, 0.05);
   }
   .price-orig {
-    font-size: 14.5px;
+    font-size: 15px;
     color: #9c687e;
     text-decoration: line-through;
     font-weight: 600;
   }
   .price-current {
-    font-size: 19px;
+    font-size: 22px;
     color: var(--crimson, #9b1348);
     font-weight: 800;
   }
@@ -1115,10 +1134,16 @@
     color: #ffffff;
     font-size: 11px;
     font-weight: 800;
-    padding: 2px 8px;
+    padding: 3px 9px;
     border-radius: 999px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+  }
+  .unlock-offer-note {
+    font-size: 12px;
+    color: #7c5264;
+    font-weight: 600;
+    margin: 10px auto 0;
   }
   .btn-price-orig {
     opacity: 0.72;
@@ -1628,10 +1653,13 @@
               Make it live and share this special birthday surprise with <strong id="unlock-recipient-name">the one you love</strong>.
             </p>
 
-            <div class="pricing-row">
-              <span class="price-orig">₹499</span>
-              <span class="price-current">₹199</span>
-              <span class="price-discount-badge">60% OFF</span>
+            <div class="pricing-box">
+              <div class="offer-pill">🎉 Limited-Time Birthday Offer • Save ₹400</div>
+              <div class="pricing-row">
+                <span class="price-orig">₹499</span>
+                <span class="price-current">₹99</span>
+                <span class="price-discount-badge">80% OFF</span>
+              </div>
             </div>
 
             <button class="btn-unlock-link" id="btn-unlock-link" type="button">
@@ -1639,9 +1667,10 @@
                 <rect x="5" y="11" width="14" height="10" rx="3" stroke="#ffffff" stroke-width="2.4" fill="none"/>
                 <path d="M8 11V7C8 4.79 9.79 3 12 3C14.21 3 16 4.79 16 7V11" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
               </svg>
-              <span>Unlock Private Link • <s class="btn-price-orig">₹499</s> ₹199</span>
+              <span>Unlock Private Link • <s class="btn-price-orig">₹499</s> ₹99</span>
               <span class="unlock-btn-arrow">→</span>
             </button>
+            <p class="unlock-offer-note">One-time payment • Instant lifetime private link</p>
           </div>
 
           <!-- State 2: Unlocked Post-Payment (Minimal & Client Attractive) -->
@@ -1979,7 +2008,7 @@
 
   // Razorpay Live Configuration
   const RAZORPAY_KEY_ID = 'rzp_live_U40IbdT5uMc3ZW';
-  const RAZORPAY_AMOUNT_PAISE = 19900; // ₹199 in paise (Original: ₹499)
+  const RAZORPAY_AMOUNT_PAISE = 9900; // ₹99 in paise (80% OFF Limited-Time Offer, Original: ₹499)
 
   // Unique key to persist unlock state per surprise
   const surpriseKey = 'saybyme_paid_' + encodeURIComponent(toName + '_' + fromName);
