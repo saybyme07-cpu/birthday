@@ -757,7 +757,7 @@
     </div>
 
     <!-- Card 2: Cut the Cake -->
-    <div class="feature-card" data-feature="cake" id="card-cake">
+    <div class="feature-card selected" data-feature="cake" id="card-cake">
       <div class="card-checkbox" aria-label="Toggle Cut the Cake">
         <svg viewBox="0 0 24 24">
           <polyline points="20 6 9 17 4 12"></polyline>
@@ -779,7 +779,7 @@
     </div>
 
     <!-- Card 3: Celebration -->
-    <div class="feature-card" data-feature="celebration" id="card-celebration">
+    <div class="feature-card selected" data-feature="celebration" id="card-celebration">
       <div class="card-checkbox" aria-label="Toggle Celebration">
         <svg viewBox="0 0 24 24">
           <polyline points="20 6 9 17 4 12"></polyline>
@@ -841,8 +841,9 @@
   const toName = params.get('to') || 'Sanjana';
   const rel = params.get('rel') || 'Girlfriend';
   const date = params.get('date') || '';
+  const wish = params.get('wish') || params.get('msg') || '';
   const msg = params.get('msg') || '';
-  const initialFeatures = (params.get('features') || 'candles').split(',').filter(Boolean);
+  const initialFeatures = (params.get('features') || 'candles,cake,celebration').split(',').filter(Boolean);
 
   // Feature cards setup
   const cards = document.querySelectorAll('.feature-card');
@@ -886,6 +887,7 @@
       to: toName,
       rel: rel,
       date: date,
+      wish: wish,
       msg: msg,
       features: selectedFeatures.join(',')
     });
@@ -900,7 +902,7 @@
     return selected;
   }
 
-  // Next button: Navigate to surprise.html (or review)
+  // Next button: Navigate to step6
   document.getElementById('btn-next').addEventListener('click', () => {
     const selectedFeatures = getSelectedFeatures();
     const query = new URLSearchParams({
@@ -908,8 +910,9 @@
       to: toName,
       rel: rel,
       date: date,
+      wish: wish,
       msg: msg,
-      features: selectedFeatures.join(',')
+      features: selectedFeatures.join(',') || 'candles,cake,celebration'
     });
     window.location.href = 'step6.html?' + query.toString();
   });

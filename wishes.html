@@ -526,7 +526,8 @@
 
     <!-- Celebration Cheer Line -->
     <div class="celebration-banner">
-      <p class="celebration-cheer">Sending you the warmest smiles & sweetest wishes! 💖</p>
+      <p class="celebration-cheer" id="wish-text-content" style="font-style: italic;">Sending you the warmest smiles &amp; sweetest wishes! 💖</p>
+      <p style="margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--crimson); opacity: 0.9;">— From <span id="sender-name">Someone special</span> ♡</p>
     </div>
 
     <div class="balloon-prompt" id="balloon-prompt">
@@ -537,7 +538,8 @@
     <div class="celebration-finale" id="celebration-finale">
       <div class="finale-badge">🎊 Best Birthday Ever! 🎊</div>
       <h2 class="finale-title">Happy Birthday, <span class="finale-name"></span>! 🎂</h2>
-      <p class="finale-text">May all your wishes come true and your year be filled with nonstop joy! 💖</p>
+      <p class="finale-text" id="finale-wish-text">May all your wishes come true and your year be filled with nonstop joy! 💖</p>
+      <p style="margin-top: 4px; font-size: 12.5px; font-weight: 700; color: #e8236f;">— With love, <span id="finale-sender-name">Someone special</span> ♡</p>
     </div>
   </div>
 
@@ -562,6 +564,8 @@
   if ($('#name-display')) $('#name-display').textContent = toName;
   if ($('#wish-text-content')) $('#wish-text-content').textContent = `"${chosenWish}"`;
   if ($('#sender-name')) $('#sender-name').textContent = fromName || 'Someone special';
+  if ($('#finale-wish-text')) $('#finale-wish-text').textContent = `"${chosenWish}"`;
+  if ($('#finale-sender-name')) $('#finale-sender-name').textContent = fromName || 'Someone special';
 
   // Back button: returns to personal letter view
   $('#btn-back').addEventListener('click', (e) => {

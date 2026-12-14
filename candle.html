@@ -306,6 +306,7 @@
   <div class="top">
     <h1 id="title">Make a Wish</h1>
     <p class="sub" id="sub">Blow Out the Candles</p>
+    <p id="candle-for-line" style="margin-top:4px;font-size:13px;font-weight:700;color:#b3124d;opacity:0.9;"></p>
     <div class="divider"><i></i>
       <svg viewBox="0 0 30 28" aria-hidden="true"><path d="M15 27C2 18 0 8 6 3.500c4-3 8-1 9 3 1-4 5-6 9-3 6 4.500 4 14.500-9 23.500z"/></svg><i></i></div>
   </div>
@@ -370,6 +371,11 @@
   const date = params.get('date') || '';
   const msg = params.get('msg') || '';
   const features = params.get('features') || 'candles,cake,celebration';
+  const featureList = features.split(',').map(f => f.trim()).filter(Boolean);
+  const candleForEl = $('#candle-for-line');
+  if (candleForEl) {
+    candleForEl.textContent = fromName ? `For ${name} • With love, ${fromName} ♡` : `For ${name} ♡`;
+  }
 
   // If running inside iframe preview, add embedded class
   if (window.self !== window.top || params.get('embedded') === '1') {
@@ -404,7 +410,8 @@
       window.parent.postMessage({ type: 'SAYBYME_NEXT_FEATURE' }, '*');
       return;
     }
-    location.href = 'cake.html?' + params.toString();
+    const nextPage = featureList.includes('cake') ? 'cake.html?' : 'message.html?';
+    location.href = nextPage + params.toString();
   });
 
   // Listen for parent messages (e.g., reset candles)

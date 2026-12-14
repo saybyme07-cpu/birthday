@@ -926,14 +926,16 @@
   const toName = params.get('to') || 'Sanjana';
   const rel = params.get('rel') || '';
   const date = params.get('date') || '';
-  const wish = params.get('msg') || '';
+  const wish = params.get('wish') || params.get('msg') || '';
+  const incomingLetter = params.get('msg') || '';
+  const features = params.get('features') || '';
 
   // Apply Recipient Name
   document.getElementById('recipient-heading').textContent = toName;
   document.getElementById('preview-recipient').textContent = toName;
 
   // Setup Back link preserving queries
-  document.getElementById('btn-back').href = `step3.html?from=${encodeURIComponent(fromName)}&to=${encodeURIComponent(toName)}&rel=${encodeURIComponent(rel)}&date=${encodeURIComponent(date)}&msg=${encodeURIComponent(wish)}`;
+  document.getElementById('btn-back').href = `step3.html?from=${encodeURIComponent(fromName)}&to=${encodeURIComponent(toName)}&rel=${encodeURIComponent(rel)}&date=${encodeURIComponent(date)}&wish=${encodeURIComponent(wish)}&msg=${encodeURIComponent(wish)}`;
 
   // Tab switching
   const tabWrite = document.getElementById('tab-write');
@@ -979,9 +981,10 @@
 
   letterInput.addEventListener('input', updatePreview);
 
-  // Pre-populate if wish was passed from step 3
-  if (wish && wish !== "You make ordinary days feel like celebrations.") {
-    letterInput.value = wish;
+  // Pre-populate with existing letter if returning, otherwise pre-fill with wish from step 3
+  const initialDraft = (incomingLetter && incomingLetter !== "You make ordinary days feel like celebrations.") ? incomingLetter : wish;
+  if (initialDraft && initialDraft !== "You make ordinary days feel like celebrations.") {
+    letterInput.value = initialDraft;
   }
 
   // Multi-Select Suggestion Chips & Quick Pills Logic
@@ -1085,8 +1088,10 @@
       to: toName,
       rel: rel,
       date: date,
+      wish: wish || letterText,
       msg: letterText
     });
+    if (features) query.set('features', features);
     window.location.href = 'step5.html?' + query.toString();
   });
 </script>

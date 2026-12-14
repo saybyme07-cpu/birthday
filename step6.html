@@ -1815,6 +1815,7 @@
     to: toName,
     rel: rel,
     date: date,
+    wish: wish,
     msg: msg,
     features: features
   });
@@ -1830,6 +1831,7 @@
     to: toName,
     rel: rel,
     date: date,
+    wish: wish,
     msg: msg,
     features: features
   });
@@ -1845,6 +1847,7 @@
     to: toName,
     rel: rel,
     date: date,
+    wish: wish,
     msg: msg,
     features: features
   });
@@ -1992,6 +1995,7 @@
       to: toName,
       rel: rel,
       date: date,
+      wish: wish,
       msg: msg,
       features: features
     });
@@ -2013,14 +2017,19 @@
     features: features
   });
 
+  const featureList = features.split(',').map(f => f.trim()).filter(Boolean);
+  const startPage = featureList.includes('candles')
+    ? 'candle.html'
+    : (featureList.includes('cake') ? 'cake.html' : 'message.html');
+
   let targetPath = window.location.pathname;
   if (targetPath.includes('step6.html')) {
-    targetPath = targetPath.replace('step6.html', 'candle.html');
+    targetPath = targetPath.replace('step6.html', startPage);
   } else if (targetPath.includes('review.html')) {
-    targetPath = targetPath.replace('review.html', 'candle.html');
+    targetPath = targetPath.replace('review.html', startPage);
   } else {
     const lastSlash = targetPath.lastIndexOf('/');
-    targetPath = targetPath.substring(0, lastSlash + 1) + 'candle.html';
+    targetPath = targetPath.substring(0, lastSlash + 1) + startPage;
   }
 
   const recipientUrl = window.location.origin + targetPath + '?' + recipientParams.toString();
@@ -2032,16 +2041,15 @@
   const RAZORPAY_KEY_ID = 'rzp_live_U40IbdT5uMc3ZW';
   const RAZORPAY_AMOUNT_PAISE = 9900; // ₹99 in paise (80% OFF Limited-Time Offer, Original: ₹499)
 
-  // Unique key to persist unlock state per surprise
-  const surpriseKey = 'saybyme_paid_' + encodeURIComponent(toName + '_' + fromName);
+  // Unique key to persist unlock state per exact custom surprise
+  const surpriseKey = 'saybyme_paid_' + encodeURIComponent([toName, fromName, rel, date, wish, msg, features].join('|'));
 
   function isSurpriseUnlocked() {
-    return localStorage.getItem(surpriseKey) === 'true' || localStorage.getItem('saybyme_paid') === 'true';
+    return localStorage.getItem(surpriseKey) === 'true';
   }
 
   function setSurpriseUnlocked(paymentId) {
     localStorage.setItem(surpriseKey, 'true');
-    localStorage.setItem('saybyme_paid', 'true');
     if (paymentId) {
       localStorage.setItem('saybyme_payment_id', paymentId);
     }

@@ -284,6 +284,7 @@
     <svg class="kicon" viewBox="0 0 60 60" aria-hidden="true"><g transform="rotate(40 30 30)"><rect x="24" y="4" width="12" height="28" rx="5"/><path d="M30 57C37 48 37 39 35 32H25C23 39 23 48 30 57Z"/><circle cx="30" cy="13" r="1.600" fill="#9b1c4a"/></g></svg>
     <h1 id="title">Cut the Cake</h1>
     <p class="sub" id="sub">Make it official!</p>
+    <p id="cake-for-line" style="margin-top:4px;font-size:13px;font-weight:700;color:#b3124d;opacity:0.9;"></p>
     <div class="divider"><i></i>
       <svg viewBox="0 0 30 28" aria-hidden="true"><path d="M15 27C2 18 0 8 6 3.500c4-3 8-1 9 3 1-4 5-6 9-3 6 4.500 4 14.500-9 23.500z"/></svg><i></i></div>
   </div>
@@ -398,6 +399,10 @@
   const params = new URLSearchParams(location.search);
   const name = params.get('to') || 'Sanjana';
   const fromName = params.get('from') || 'Rohan';
+  const cakeForEl = $('#cake-for-line');
+  if (cakeForEl) {
+    cakeForEl.textContent = fromName ? `For ${name} • With love, ${fromName} ♡` : `For ${name} ♡`;
+  }
   const isEmbedded = params.get('embedded') === '1' || (window.parent && window.parent !== window);
   if (isEmbedded) {
     document.body.classList.add('embedded');
