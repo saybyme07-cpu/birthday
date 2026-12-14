@@ -9,6 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kaushan+Script&family=Nunito:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <!-- Razorpay Standard Checkout SDK -->
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="meta-pixel.js"></script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=5424056837820771&ev=PageView&noscript=1" alt=""></noscript>
+<link rel="stylesheet" href="conversion-ui.css">
 <style>
   :root {
     --plum: #7a1646;
@@ -1667,10 +1670,29 @@
                 <rect x="5" y="11" width="14" height="10" rx="3" stroke="#ffffff" stroke-width="2.4" fill="none"/>
                 <path d="M8 11V7C8 4.79 9.79 3 12 3C14.21 3 16 4.79 16 7V11" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
               </svg>
-              <span>Unlock Private Link • <s class="btn-price-orig">₹499</s> ₹99</span>
+              <span id="btn-unlock-text">Pay ₹99 &amp; Unlock Private Link</span>
               <span class="unlock-btn-arrow">→</span>
             </button>
-            <p class="unlock-offer-note">One-time payment • Instant lifetime private link</p>
+
+            <!-- 4 Compact Trust Badges -->
+            <div class="trust-badges-grid" aria-label="Checkout guarantees">
+              <div class="trust-badge-item">
+                <span class="trust-badge-icon" aria-hidden="true">💳</span>
+                <span>One-Time ₹99 • No Subscription</span>
+              </div>
+              <div class="trust-badge-item">
+                <span class="trust-badge-icon" aria-hidden="true">♾️</span>
+                <span>Permanent Link • Never Expires</span>
+              </div>
+              <div class="trust-badge-item">
+                <span class="trust-badge-icon" aria-hidden="true">💬</span>
+                <span>Instant WhatsApp &amp; Instagram Share</span>
+              </div>
+              <div class="trust-badge-item">
+                <span class="trust-badge-icon" aria-hidden="true">🔒</span>
+                <span>100% Secure UPI / Card Payment</span>
+              </div>
+            </div>
           </div>
 
           <!-- State 2: Unlocked Post-Payment (Minimal & Client Attractive) -->
@@ -1683,17 +1705,17 @@
             
             <div class="share-link-box">
               <span class="link-icon">🔗</span>
-              <input type="text" id="card-share-link-input" readonly spellcheck="false" value="">
+              <input type="text" id="card-share-link-input" readonly spellcheck="false" value="" aria-label="Private shareable birthday link">
               <button type="button" class="btn-copy-link" id="btn-copy-card">Copy Link</button>
             </div>
 
             <div class="paid-actions-row">
-              <button type="button" class="btn-whatsapp-share" id="btn-whatsapp-card">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-share" id="btn-whatsapp-card">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/>
                 </svg>
-                <span>Share via WhatsApp</span>
-              </button>
+                <span>Share on WhatsApp</span>
+              </a>
               <button type="button" class="btn-modal-test" id="btn-test-card">
                 Test WebApp ↗
               </button>
@@ -1728,17 +1750,17 @@
 
     <div class="share-link-box">
       <span class="link-icon">🔗</span>
-      <input type="text" id="share-link-input" readonly spellcheck="false" value="">
+      <input type="text" id="share-link-input" readonly spellcheck="false" value="" aria-label="Shareable birthday link">
       <button type="button" class="btn-copy-link" id="btn-copy-link">Copy Link</button>
     </div>
 
     <div class="modal-actions-row">
-      <button type="button" class="btn-whatsapp-share" id="btn-whatsapp-modal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-share" id="btn-whatsapp-modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/>
         </svg>
-        <span>Share via WhatsApp</span>
-      </button>
+        <span>Share on WhatsApp</span>
+      </a>
       <button type="button" class="btn-modal-test" id="btn-modal-test">Test WebApp ↗</button>
       <button type="button" class="btn-modal-done" id="btn-modal-done">Done ✨</button>
     </div>
@@ -2065,16 +2087,68 @@
     }
   }
 
-  // Handle Checkout & Unlock
-  function handleUnlockAction() {
+  // Handle Checkout & Unlock with UPI Intent support for Instagram/Mobile in-app browsers
+  const btnUnlockLink = document.getElementById('btn-unlock-link');
+  const btnUnlockText = document.getElementById('btn-unlock-text');
+  const btnContinue = document.getElementById('btn-continue');
+  let checkoutBusy = false;
+
+  function setCheckoutButtonsState(isBusy) {
+    checkoutBusy = isBusy;
+    if (btnUnlockLink) {
+      btnUnlockLink.disabled = isBusy;
+      btnUnlockLink.style.opacity = isBusy ? '0.85' : '1';
+    }
+    if (btnUnlockText) {
+      btnUnlockText.textContent = isBusy ? 'Opening Secure Payment... 🔒' : 'Pay ₹99 & Unlock Private Link';
+    }
+    if (btnContinue) {
+      btnContinue.disabled = isBusy;
+      btnContinue.style.opacity = isBusy ? '0.85' : '1';
+    }
+  }
+
+  async function handleUnlockAction() {
     if (isSurpriseUnlocked()) {
       openShareModal();
       return;
     }
+    if (checkoutBusy) return;
+
+    // Fire Meta Pixel InitiateCheckout cleanly without PII
+    if (window.saybymePixel && typeof window.saybymePixel.trackInitiateCheckout === 'function') {
+      window.saybymePixel.trackInitiateCheckout();
+    }
 
     if (typeof Razorpay === 'undefined') {
-      alert('Razorpay payment gateway is loading. Please check your internet connection.');
+      alert('Razorpay payment gateway is still loading. Please check your internet connection and try again.');
       return;
+    }
+
+    setCheckoutButtonsState(true);
+
+    // Try backend order creation (uses server HMAC verification when configured on Vercel)
+    let orderId = null;
+    let serverOrderAttempted = false;
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: RAZORPAY_AMOUNT_PAISE }),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      if (orderRes.ok) {
+        const orderData = await orderRes.json();
+        if (orderData && orderData.orderId) {
+          orderId = orderData.orderId;
+          serverOrderAttempted = true;
+        }
+      }
+    } catch (err) {
+      // Seamless fallback to direct Razorpay Checkout when /api is unavailable
     }
 
     const options = {
@@ -2082,29 +2156,121 @@
       amount: RAZORPAY_AMOUNT_PAISE,
       currency: 'INR',
       name: 'SayByMe',
-      description: 'Private Birthday WebApp for ' + (toName || 'Someone Special'),
+      description: 'Unlock Private Birthday Surprise (₹99 • 80% OFF)',
       image: 'assets/gift_box_perfect.png',
+      config: {
+        display: {
+          blocks: {
+            upi: {
+              name: 'Pay with UPI Apps (GPay, PhonePe, Paytm)',
+              instruments: [
+                {
+                  method: 'upi',
+                  flows: ['intent', 'qr', 'collect']
+                }
+              ]
+            },
+            other: {
+              name: 'Cards, Netbanking & Wallets',
+              instruments: [
+                { method: 'card' },
+                { method: 'netbanking' },
+                { method: 'wallet' }
+              ]
+            }
+          },
+          sequence: ['block.upi', 'block.other'],
+          preferences: {
+            show_default_blocks: true
+          }
+        }
+      },
+      retry: {
+        enabled: true,
+        max_count: 4
+      },
+      remember_customer: false,
+      timeout: 300,
       prefill: {
         name: fromName || '',
+        email: '',
+        contact: ''
+      },
+      notes: {
+        app: 'SayByMe',
+        service: 'Birthday Surprise Card',
+        original_price: '499',
+        discount_price: '99',
+        offer: '80% OFF Limited-Time Offer'
       },
       theme: {
         color: '#e8236f'
       },
-      handler: function(response) {
-        // Payment Successful!
+      handler: async function(response) {
+        let isVerified = false;
+        if (response && response.razorpay_payment_id) {
+          if (serverOrderAttempted && response.razorpay_order_id && response.razorpay_signature) {
+            try {
+              const verifyRes = await fetch('/api/verify-payment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature
+                })
+              });
+              if (verifyRes.ok) {
+                const verifyData = await verifyRes.json();
+                isVerified = Boolean(verifyData && verifyData.valid === true);
+              }
+            } catch (verifyErr) {
+              isVerified = false;
+            }
+          } else if (!serverOrderAttempted && !orderId) {
+            isVerified = true;
+          }
+        }
+
+        if (!isVerified) {
+          setCheckoutButtonsState(false);
+          alert('Payment verification could not be confirmed. If debited, please email support@saybyme.com with Payment ID: ' + ((response && response.razorpay_payment_id) || 'N/A'));
+          return;
+        }
+
+        // Payment verified & successful! Unlock private link & fire Meta Pixel Purchase ONCE
         setSurpriseUnlocked(response.razorpay_payment_id);
+        setCheckoutButtonsState(false);
         applyUnlockedUI();
+        if (window.saybymePixel && typeof window.saybymePixel.trackPurchase === 'function') {
+          window.saybymePixel.trackPurchase(response.razorpay_payment_id);
+        }
         openShareModal();
       },
       modal: {
+        backdropclose: false,
         ondismiss: function() {
-          console.log('Payment checkout closed');
+          setCheckoutButtonsState(false);
         }
       }
     };
 
-    const rzp = new Razorpay(options);
-    rzp.open();
+    if (orderId) {
+      options.order_id = orderId;
+    }
+
+    try {
+      const rzp = new Razorpay(options);
+      rzp.on('payment.failed', function(failResp) {
+        setCheckoutButtonsState(false);
+        const desc = (failResp && failResp.error && failResp.error.description) || 'Payment was cancelled or could not complete. Please try again.';
+        alert('Payment Failed: ' + desc);
+      });
+      rzp.open();
+    } catch (err) {
+      setCheckoutButtonsState(false);
+      alert('Could not open payment dialog. Please try again.');
+    }
   }
 
   const unlockRecipient = document.getElementById('unlock-recipient-name');
@@ -2112,12 +2278,10 @@
     unlockRecipient.textContent = toName;
   }
 
-  const btnUnlockLink = document.getElementById('btn-unlock-link');
   if (btnUnlockLink) {
     btnUnlockLink.addEventListener('click', handleUnlockAction);
   }
 
-  const btnContinue = document.getElementById('btn-continue');
   if (btnContinue) {
     btnContinue.addEventListener('click', handleUnlockAction);
   }
@@ -2138,16 +2302,14 @@
     });
   }
 
-  // WhatsApp Share function
-  function shareViaWhatsApp() {
-    const text = `Hey ${toName}! 🎂💖 I crafted a special birthday surprise webapp just for you! Tap to open: ${recipientUrl}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
-  }
+  // WhatsApp Share URL assignment (reliable inside Instagram/Facebook in-app WebViews)
+  const whatsappShareMsg = `Hey ${toName}! 🎂💖 I crafted a special birthday surprise webapp just for you! Tap to open: ${recipientUrl}`;
+  const whatsappShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappShareMsg)}`;
 
   const btnWhatsAppModal = document.getElementById('btn-whatsapp-modal');
-  if (btnWhatsAppModal) btnWhatsAppModal.addEventListener('click', shareViaWhatsApp);
+  if (btnWhatsAppModal) btnWhatsAppModal.setAttribute('href', whatsappShareUrl);
   const btnWhatsAppCard = document.getElementById('btn-whatsapp-card');
-  if (btnWhatsAppCard) btnWhatsAppCard.addEventListener('click', shareViaWhatsApp);
+  if (btnWhatsAppCard) btnWhatsAppCard.setAttribute('href', whatsappShareUrl);
 
   // Copy Link function helper
   function setupCopyButton(btnId, inputId) {
@@ -2198,5 +2360,16 @@
   }
 </script>
 <script src="bg-music.js"></script>
+<footer class="saybyme-footer">
+  <div class="saybyme-footer-inner">
+    <nav class="saybyme-footer-links" aria-label="Legal and support">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="mailto:support@saybyme.com?subject=SayByMe%20Birthday%20Support">Support: support@saybyme.com</a>
+    </nav>
+    <p class="saybyme-footer-copy">© SayByMe • Personalized Digital Experiences</p>
+  </div>
+</footer>
 </body>
 </html>

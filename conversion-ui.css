@@ -1,0 +1,147 @@
+/* Shared Conversion, Trust & Legal Footer Styles for SayByMe Birthday Builder */
+
+/* Clear early price anchoring banner inside builder */
+.price-anchor-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 14px 0 4px;
+}
+
+.price-anchor-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(232, 35, 111, 0.24);
+  box-shadow: 0 3px 10px rgba(122, 22, 70, 0.08);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #7a1646;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.price-anchor-pill .anchor-dot {
+  color: #e8236f;
+  font-weight: 800;
+}
+
+.price-anchor-pill s {
+  color: #9e6b82;
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+/* 4 Compact Trust Badges directly below Pay ₹99 button */
+.trust-badges-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px auto 0;
+  width: 100%;
+  max-width: 390px;
+}
+
+.trust-badge-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #f7c7da;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5b2841;
+  line-height: 1.25;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(122, 22, 70, 0.04);
+}
+
+.trust-badge-icon {
+  flex: none;
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* Builder Trust & Legal Footer */
+.saybyme-footer {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 16px 16px 26px;
+  text-align: center;
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+.saybyme-footer-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.saybyme-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.saybyme-footer-links a {
+  color: #703954;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 5px 7px;
+  border-radius: 6px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.saybyme-footer-links a:hover,
+.saybyme-footer-links a:focus-visible {
+  color: #b8124d;
+  background: rgba(255, 255, 255, 0.65);
+  outline: none;
+}
+
+.saybyme-footer-copy {
+  font-size: 11.5px;
+  color: #84546b;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .price-anchor-pill {
+    font-size: 11.5px;
+    padding: 5px 12px;
+  }
+  .trust-badges-grid {
+    gap: 6px;
+    max-width: 100%;
+  }
+  .trust-badge-item {
+    font-size: 10.5px;
+    padding: 6px 8px;
+  }
+  .saybyme-footer {
+    padding: 12px 12px 22px;
+  }
+  .saybyme-footer-links {
+    gap: 2px 8px;
+  }
+  .saybyme-footer-links a {
+    font-size: 11.5px;
+  }
+}

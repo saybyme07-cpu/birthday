@@ -7,6 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Yellowtail&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="meta-pixel.js"></script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=5424056837820771&ev=PageView&noscript=1" alt=""></noscript>
+<link rel="stylesheet" href="conversion-ui.css">
 <style>
   :root{
     --plum:#7a1646; --rose:#e8236f; --pink-1:#fde3ee; --pink-2:#f9c9dd;
@@ -469,16 +472,46 @@
           <svg class="burst b" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 22l8-6M12 6l4 8M2 12l9 1"/></svg>
         </div>
       </form>
+
+      <div class="price-anchor-wrap">
+        <div class="price-anchor-pill">
+          <span>✨ Preview Free <span class="anchor-dot">•</span> Unlock Private Link for ₹99</span>
+        </div>
+      </div>
     </section>
   </main>
 </div>
 
+<footer class="saybyme-footer">
+  <div class="saybyme-footer-inner">
+    <nav class="saybyme-footer-links" aria-label="Legal and support">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="mailto:support@saybyme.com?subject=SayByMe%20Birthday%20Support">Support: support@saybyme.com</a>
+    </nav>
+    <p class="saybyme-footer-copy">© SayByMe • Personalized Digital Experiences</p>
+  </div>
+</footer>
+
 <script>
+  if (window.saybymePixel && typeof window.saybymePixel.trackViewContent === 'function') {
+    window.saybymePixel.trackViewContent();
+  }
+
   function go(){
     const from = document.getElementById('from').value.trim();
     const to = document.getElementById('to').value.trim();
-    console.log({ from, to });
-    window.location.href = 'step2.html?from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(to);
+    if (!from || !to) return;
+
+    // Fire StartCustomization without transmitting user-entered names
+    if (window.saybymePixel && typeof window.saybymePixel.trackStartCustomization === 'function') {
+      window.saybymePixel.trackStartCustomization();
+    }
+
+    setTimeout(function() {
+      window.location.href = 'step2.html?from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(to);
+    }, 150);
   }
 </script>
 <script src="bg-music.js"></script>

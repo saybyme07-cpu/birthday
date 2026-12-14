@@ -394,12 +394,23 @@ giftBox.addEventListener('click', () => {
   }, 1200);
 });
 
+// Helper to sanitize HTML strings against DOM XSS vulnerabilities
+function escapeHTML(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
 // Personalization URL Params & Local State
 function updateDOMNames() {
   document.querySelectorAll('.recipient-name').forEach(el => el.textContent = state.recipient);
   document.querySelectorAll('.sender-name').forEach(el => el.textContent = state.sender);
   if (state.message) {
-    document.getElementById('letter-content').innerHTML = state.message.replace(/\n/g, '<br>');
+    const letterContent = document.getElementById('letter-content');
+    if (letterContent) {
+      letterContent.innerHTML = escapeHTML(state.message).replace(/\n/g, '<br>');
+    }
   }
 }
 
