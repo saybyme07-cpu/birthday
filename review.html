@@ -2115,9 +2115,15 @@
     }
     if (checkoutBusy) return;
 
-    // Fire Meta Pixel InitiateCheckout cleanly without PII
-    if (window.saybymePixel && typeof window.saybymePixel.trackInitiateCheckout === 'function') {
-      window.saybymePixel.trackInitiateCheckout();
+    // Explicitly fire Meta Pixel InitiateCheckout on Pay/Unlock button click (no PII)
+    const currentPrice = RAZORPAY_AMOUNT_PAISE / 100;
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'InitiateCheckout', {
+        content_name: 'Birthday Surprise Card',
+        value: currentPrice,
+        currency: 'INR',
+        num_items: 1
+      });
     }
 
     if (typeof Razorpay === 'undefined') {
@@ -2238,12 +2244,27 @@
           return;
         }
 
-        // Payment verified & successful! Unlock private link & fire Meta Pixel Purchase ONCE
+        // Payment verified & successful! Unlock private link & explicitly fire Meta Pixel Purchase ONCE
         setSurpriseUnlocked(response.razorpay_payment_id);
         setCheckoutButtonsState(false);
         applyUnlockedUI();
-        if (window.saybymePixel && typeof window.saybymePixel.trackPurchase === 'function') {
-          window.saybymePixel.trackPurchase(response.razorpay_payment_id);
+        const paymentId = String(response.razorpay_payment_id || '');
+        const paidAmount = RAZORPAY_AMOUNT_PAISE / 100;
+        if (paymentId && !paymentId.startsWith('test_bypass_')) {
+          const purchaseDedupeKey = `saybyme_purchase_tracked_${paymentId}`;
+          let alreadyTracked = false;
+          try {
+            alreadyTracked = sessionStorage.getItem(purchaseDedupeKey) === '1';
+            if (!alreadyTracked) sessionStorage.setItem(purchaseDedupeKey, '1');
+          } catch (e) {}
+          if (!alreadyTracked && typeof window.fbq === 'function') {
+            window.fbq('track', 'Purchase', {
+              content_name: 'Birthday Surprise Card',
+              value: paidAmount,
+              currency: 'INR',
+              order_id: paymentId
+            });
+          }
         }
         openShareModal();
       },
